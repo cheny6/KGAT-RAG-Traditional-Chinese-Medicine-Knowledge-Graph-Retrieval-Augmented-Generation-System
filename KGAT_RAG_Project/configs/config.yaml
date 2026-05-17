@@ -1,0 +1,24 @@
+data:
+  kgat_data_path: "/home/chenyifeng/音乐/KGAT_herb_kg"
+  output_path: "/home/chenyifeng/音乐/KGAT_RAG_Project/outputs"
+  model_path: "/home/chenyifeng/音乐/KGAT_RAG_Project/models/bge-m3"
+
+embedding:
+  model_name: "BAAI/bge-m3"
+  model_type: "sentence_transformers"
+
+training:
+  batch_size: 12
+  epochs: 2
+  learning_rate: 0.00001
+  freeze_llm: true
+  freeze_layers: 8
+  gradient_accumulation_steps: 1
+  temperature: 0.1
+  warmup_steps: 200
+  max_grad_norm: 1.0
+  max_length: 128
+
+evaluation:
+  metrics: ["recall@k", "precision@k", "coverage", "mrr"]
+  k_values: [1, 5, 10, 20]
